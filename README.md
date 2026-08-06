@@ -21,8 +21,11 @@ and the tooling from the earlier ones.
 | [IPv4 Subnetting](ipv4-subnetting/) | Splitting a network into LAN segments, client and router addressing, static routes, and NAT masquerade |
 | [DHCP - Client and Server](dhcp-client-and-server/) | Serving a LAN pool from a router, watching DORA and lease renewal in a capture, and reserving addresses by excluding them from the pool |
 | [NAT and NMap](nat-and-nmap/) | Source NAT and inbound port forwarding, reading a translation before and after the rewrite, and host and service discovery by hand |
+| [Domain Name Service](dns-caching-resolver/) | Standing up a forwarding DNS server, handing it to clients over DHCP, authoritative zones and records of your own, and what a cache does to the second lookup |
 | [Network Tunnels](vlans-and-vpn-tunnels/) | What a tunnel is, an 802.1Q VLAN trunk with router-on-a-stick inter-VLAN routing, a client-to-site WireGuard VPN, and telling an outer header from its inner payload in a capture |
 | [Wireless Networks](wifi-site-survey-and-design/) | Reading a floor plan as an RF problem, running a site survey, placing a second AP to close a coverage hole, channel planning against co-channel interference, and mapping multiple SSIDs onto VLANs |
+| [Static Routing](static-routing/) | A two-router network where one segment is unreachable until you say how to get there, seen in the route table and on the wire before and after |
+| [Firewalls](firewall-rules/) | An interface-based, first-match rule table over three internal networks, turning a written security policy into ordered allow and deny rules |
 
 ## Starting points
 
