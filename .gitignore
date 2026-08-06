@@ -1,0 +1,4 @@
+# Build products of any lab's tools/ - the published copies live in images/
+**/tools/out/
+__pycache__/
+*.pyc

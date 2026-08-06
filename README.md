@@ -15,20 +15,23 @@ resequencing the course does not break any paths or links.
 Listed in the order they are taught. Later labs assume the addressing habits
 and the tooling from the earlier ones.
 
-| Lab | What it covers | Starter project |
-| --- | --- | --- |
-| [Router Setup and ARP](router-setup-and-arp/) | Router interfaces and host adapters, basic configuration and testing tools, packet capture, and how a host turns an IP address into a MAC address | none yet |
-| [IPv4 Subnetting](ipv4-subnetting/) | Splitting a network into LAN segments, client and router addressing, static routes, and NAT masquerade | `ITS-2300-LAB-Subnetting` |
-| [DHCP - Client and Server](dhcp-client-and-server/) | Serving a LAN pool from a router, watching DORA and lease renewal in a capture, and reserving addresses by excluding them from the pool | `ITS-2300-LAB-DHCP` |
-| [NAT and NMap](nat-and-nmap/) | Source NAT and inbound port forwarding, reading a translation before and after the rewrite, and host and service discovery by hand | `ITS-2300-LAB-NAT-NMAP` |
+| Lab | What it covers |
+| --- | --- |
+| [Router Setup and ARP](router-setup-and-arp/) | Router interfaces and host adapters, basic configuration and testing tools, packet capture, and how a host turns an IP address into a MAC address |
+| [IPv4 Subnetting](ipv4-subnetting/) | Splitting a network into LAN segments, client and router addressing, static routes, and NAT masquerade |
+| [DHCP - Client and Server](dhcp-client-and-server/) | Serving a LAN pool from a router, watching DORA and lease renewal in a capture, and reserving addresses by excluding them from the pool |
+| [NAT and NMap](nat-and-nmap/) | Source NAT and inbound port forwarding, reading a translation before and after the rewrite, and host and service discovery by hand |
+| [Network Tunnels](vlans-and-vpn-tunnels/) | What a tunnel is, an 802.1Q VLAN trunk with router-on-a-stick inter-VLAN routing, a client-to-site WireGuard VPN, and telling an outer header from its inner payload in a capture |
+| [Wireless Networks](wifi-site-survey-and-design/) | Reading a floor plan as an RF problem, running a site survey, placing a second AP to close a coverage hole, channel planning against co-channel interference, and mapping multiple SSIDs onto VLANs |
 
 ## Starting points
 
-Three of the labs open with a **Pre-Lab - ENE Starting Point** section carrying
+Most of the labs open with a **Pre-Lab - ENE Starting Point** section carrying
 a link that loads a pre-built project: devices placed, named, and wired,
 Advanced mode on, and **nothing configured**. Students spend lab time on
 addressing and services instead of cabling, and everyone starts from the same
-topology, which makes a broken lab far easier to diagnose.
+topology, which makes a broken lab far easier to diagnose. Router Setup and ARP
+is the exception and still builds its canvas from the palette.
 
 Two things to tell students about those links:
 
