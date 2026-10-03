@@ -44,15 +44,15 @@ Both parts of the lab experience are completed in the browser at <https://www.it
 
 ### One thing about the simulator you must understand before Part 2
 
-ENE draws the Internet as a **cloud**. Any address the cloud does not recognize is treated as "somewhere out on the Internet", and the cloud answers it. That means that **before you build your tunnel, a ping from home to a private address at the office will still print replies.** It has not reached the office. It reached your ISP, and the simulator answered on the Internet's behalf.
+ENE draws the Internet as a **cloud**. Only the addresses an ISP actually lists as Internet destinations (8.8.8.8, 1.1.1.1 and the like) answer; anything else gets no reply. A private (RFC 1918) address is never sent out at all: the router at the edge of your network drops a packet addressed to one instead of handing it to the ISP. That means **before you build your tunnel, a ping from home to a private address at the office gets no replies, and the packet never leaves your home network.**
 
-So in Part 2, **do not judge reachability by whether ping prints replies.** Judge it by *where the packet went*:
+So in Part 2, judge reachability by *where the packet went*:
 
-- Watch the animated packet on the canvas. Before the tunnel it flies to the ISP cloud and stops. After the tunnel it walks all the way to the far host.
-- Run `traceroute`. Before the tunnel you get a list of your ISP's backbone routers. After the tunnel you get the tunnel.
-- Sniff the wire. Before the tunnel there is nothing addressed to the far site on it.
+- Watch the animated packet on the canvas. Before the tunnel it reaches your home router and stops. After the tunnel it walks all the way to the far host.
+- Run `traceroute`. Before the tunnel the only hop that answers is your home router, followed by `* * *`. After the tunnel you get the tunnel.
+- Sniff the link between your home router and the ISP. Before the tunnel there is nothing addressed to the far site on it.
 
-This is not an accident of the simulator being sloppy. It is what a real ISP does with a packet addressed to a private office address such as `<HQ-Server>`: RFC 1918 addresses are not routable on the public Internet, so the packet is dropped at the border. ENE is generous enough to reply instead of dropping. The lesson is the same either way, and one of the Lab Report Questions asks you to explain it.
+This is what the real Internet does with a packet addressed to a private office address such as `<HQ-Server>`: RFC 1918 addresses are not routable on the public Internet, so the packet cannot get there across it. In ENE the edge router drops it; on a real network the ISP drops it at its border if the router does not. The lesson is the same either way, and one of the Lab Report Questions asks you to explain it.
 
 <a id="part-1"></a>
 
@@ -245,7 +245,7 @@ Confirm that each host lands in the correct network without any host-side config
 
 11. From File-Server (SERVERS), confirm the network reaches the Internet:
     ```
-    ping -c 4 8.8.8.8
+    ping 8.8.8.8
     ```
     ```
     dig example.com
@@ -260,7 +260,7 @@ Confirm that each host lands in the correct network without any host-side config
 >
 > a. Paste the `ip a` output from all five hosts. Each one must show an address inside that VLAN's own DHCP pool.
 >
-> b. Paste the `ping -c 4 8.8.8.8` output from File-Server.
+> b. Paste the `ping 8.8.8.8` output from File-Server.
 
 ## Task 4 - Prove the Tunnel
 
@@ -417,29 +417,34 @@ Two organizations means two address plans, so generate **two** networks.
 
 Apply the plan you just built. Nothing else in Part 2 will work until you do.
 
+#### Home Config
 20. On **Home-Router**, set `eth1` to your home-LAN gateway address and mask, and add a NAT rule whose source network is your home block, out `eth0`.
 21. On the **Laptop**, set its static address, mask and gateway from your grid.
+22. On **Home-Router**, add a **single** NAT rule whose source network is the summary CIDR covering the Home LAN, out `eth0`.
+
+#### HQ Config
 22. On **HQ-Gateway**, set `eth1` to your HQ LAN gateway address and mask.
 23. On **HQ-Server**, set its static address, mask and gateway.
 24. On **HQ-Gateway**, add a **single** NAT rule whose source network is the summary CIDR covering both your HQ LAN and your VPN client pool, out `eth0`.
-25. From the Laptop ping its own gateway, and from HQ-Server ping its own gateway, to confirm both LANs still work before starting work on the VPN.
 
 ## Task 7 - Baseline: Prove You Need the Tunnel
 
-Before you configure anything, document what the network does today. Re-read [the simulator note](#one-thing-about-the-simulator-you-must-understand-before-part-2) first - you are looking at *where the packet goes*, not at whether ping prints a reply.
+Before you configure anything, document what the network does today. Re-read [the simulator note](#one-thing-about-the-simulator-you-must-understand-before-part-2) first. Look for *where the packet goes*, not at whether ping prints a reply.
+
+25. From the **Laptop** ping its own gateway, and from **HQ-Server** ping its own gateway, to confirm both LANs still work before starting work on the VPN.
 
 26. On the **Laptop**, open the terminal and run each of these, watching the canvas each time:
     ```
     ip a
     ip route
-    ping -c 4 8.8.8.8
-    ping -c 4 <HQ-Server>
+    ping 8.8.8.8
+    ping <HQ-Server>
     traceroute <HQ-Server>
     ```
 
 27. On **HQ-Server**, run:
     ```
-    ping -c 4 <first address in your VPN client pool>
+    ping <first address in your VPN client pool>
     ```
 
 > [!IMPORTANT]
@@ -447,30 +452,33 @@ Before you configure anything, document what the network does today. Re-read [th
 >
 > a. Paste the `traceroute <HQ-Server>` output from step 26.
 >
-> b. Watching the canvas, which device did that packet actually stop at?
+> b. Watching the ENE Network Map, which device did that packet actually stop at?
 
 ## Task 8 - Build the Head-End
 
-The head-end is the always-on server side. It listens; it never dials.
+The head-end is the always-on server side. It listens; it never calls out.
 
-28. Double-click **HQ-Gateway** and open the **Tunnels** tab. Under **VPN**, click **+ Add VPN tunnel** and configure it:
+28. Double-click **HQ-Gateway** and open the **Tunnels** tab. Under **VPN**, click **+ Add VPN tunnel**. A new tunnel opens as **Site-to-Site**, so set **Mode** first - the head-end fields (Client address pool, Networks to push, Max clients, Users) only appear once you choose **Remote Access head-end**. Then configure it:
 
 | Field | Value |
 |---|---|
 | Tunnel enabled | ticked |
-| Name | `teleworkers` |
+| Name | ```teleworkers``` |
 | Type | **WireGuard** |
 | Mode | **Remote Access head-end (accepts VPN clients)** |
 | Underlay interface | `eth0` |
-| Listen port | `51820` |
-| Local public key | `HQ-PUBKEY` |
-| Keepalive (s) | `25` |
+| Listen port | ```51820``` |
+| Local public key | ```HQ-PUBKEY``` |
+| Keepalive (s) | ```25``` |
 | Client address pool | `<your pool range>` |
 | Networks to push | `<HQ LAN>` |
-| Max clients | `0` |
-| Users | one row: username `alice`, secret `ALICE-PUBKEY` |
+| Max clients | ```1``` |
+| Users | click **+ Add user**, then username ```alice```, password ```ALICE-PUBKEY``` |
 
-Notice what the form does when you pick **Remote Access head-end**: the **Peer endpoint** and **Remote subnets** fields disappear. A head-end has no single peer to point at - it does not know who will dial in or from what address. A site-to-site tunnel is the opposite: each end names exactly one peer.
+> [!NOTE]
+> VPN Passwords are CASE sensitive!  
+
+Notice what the form does when you pick **Remote Access head-end**: the **Peer endpoint**, **Remote subnets** and **Peer public key** fields disappear. A head-end has no single peer to point at. It does not know who will connect in or from what address. A site-to-site tunnel is the opposite: each end names exactly one peer.
 
 29. Press **Apply**, then expand **Diagnostics** and run:
     ```
@@ -493,6 +501,9 @@ Notice what the form does when you pick **Remote Access head-end**: the **Peer e
 | Server public key | `HQ-PUBKEY` |
 | Split tunnel | **ticked** |
 
+> [!NOTE]
+> VPN Passwords are CASE sensitive!  
+
 Look at what this form does *not* ask for. There is no subnet, no interface, no listen port. A VPN client supplies credentials and a server address and is **told** its address and its routes by the head-end at connect time. That is the whole client-to-site model in one form.
 
 31. Click **Connect**. The status pill should flip to **Connected** and the status block below should report an interface, an address out of the pool, the head-end's name, and the networks being routed over the tunnel.
@@ -500,20 +511,31 @@ Look at what this form does *not* ask for. There is no subnet, no interface, no 
 32. In the Laptop's terminal, run:
     ```
     vpn status
+    ```
+    ```
     ip route
-    ping -c 4 <HQ-Server>
+    ```
+    ```
+    ping <HQ-Server>
+    ```
+    ```
     traceroute <HQ-Server>
     ```
 
 33. On **HQ-Gateway**, run in Diagnostics:
     ```
+    clear
+    ```
+    ```
     show vpn sessions
+    ```
+    ```
     show wireguard
     ```
 
 34. On **HQ-Server**, run:
     ```
-    ping -c 4 <assigned VPN address>
+    ping <assigned VPN address>
     ```
 
 > [!IMPORTANT]
@@ -578,16 +600,24 @@ You are about to measure both.
 39. With the tunnel connected and split tunnel **on**, run on the Laptop:
     ```
     ip route
+    ```
+    ```
     traceroute 8.8.8.8
+    ```
+    ```
     traceroute <HQ-Server>
     ```
 
-40. Open the VPN client panel again and **untick Split tunnel**. Re-run all three commands from step 39 and watch the canvas for the `8.8.8.8` trace.
+40. Open the VPN client panel again and **untick Split tunnel**. Re-run all three commands from step 39 and watch the canvas for the `8.8.8.8` trace. Notice where the outline ring drops off the packet, and which ISP the packet leaves through.
+
+    Then compare the first hop of your two `8.8.8.8` traces. A traceroute only hears from routers that handle the packet *inside* the tunnel. A router that only ever carries the encrypted outer packet never answers, even though the packet crosses it, so it does not appear in the trace. Count the devices a packet visits on the canvas, not in the trace output.
 
 41. Still in full-tunnel mode, go to **HQ-Gateway -> NAT** and **change the rule's source network from your summary CIDR to just `<HQ LAN>`**, so it no longer covers `<VPN client pool>`. Apply. From the Laptop:
     ```
-    ping -c 4 8.8.8.8
-    ping -c 4 <HQ-Server>
+    ping 8.8.8.8
+    ```
+    ```
+    ping <HQ-Server>
     ```
     Read the error message carefully - it names the address that had nowhere to go.
 
