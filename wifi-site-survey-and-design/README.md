@@ -187,7 +187,13 @@ Before you measure anything, prove the network works where it is supposed to.
 
 6. Note the `Signal level`, the bar graph, the `Band`, the `Channel` and the `Distance` in the `wifi` output. Every one of those is a live measurement of where the Laptop is sitting right now.
 
-> **Lab Question 1 - Task 2 - Baseline:** Paste the `wifi` and `ip route` output from step 5. Then answer: the Laptop was never told an SSID, a channel or a band, so name the two things it *was* given that let it join `Bobcat-Home` on its own.
+> [!CAUTION]
+> **Turning in evidence:** Every LMS answer is text. Paste commands and their output as text, not as a picture of text, and copy capture rows out of the ENE sniffer as text. Screenshots are accepted only where a question asks for one, and never from a phone camera.
+
+> [!IMPORTANT]
+> **Lab Question 1 - Task 2 - Baseline**
+>
+> Paste the `wifi` and `ip route` output from step 5.
 
 7. Scan everything the Laptop can hear from here:
     ```
@@ -229,7 +235,12 @@ This is the ENE version of walking a building with a tablet. You are going to mo
 
 11. Park the Laptop at **P7** and leave it there for a moment. Look at the canvas: the Laptop's icon carries a pulsing halo. That is ENE showing you a client that remembers a network and is scanning for it without success.
 
-> **Lab Question 2 - Task 3 - The Survey:** Paste your completed survey table from step 10, plus the raw `wifi scan` output from **P7**. Then answer: list every point where the Laptop could **hear** the AP but could **not stay associated to it**, and give the RSSI threshold that separates those points from the ones that worked.
+> [!IMPORTANT]
+> **Lab Question 2 - Task 3 - The Survey**
+>
+> a. Paste your completed survey table from step 10, plus the raw `wifi scan` output from **P7**.
+>
+> b. List every point where the Laptop could **hear** the AP but could **not stay associated to it**, and give the RSSI threshold that separates those points from the ones that worked.
 
 ## Task 4 - Read the Coverage Map
 
@@ -245,11 +256,12 @@ Your eight points are samples. The heatmap is the whole picture.
 
 16. Turn the heatmap off again before you keep working - it is easier to drag devices without it.
 
-> **Lab Question 3 - Task 4 - Walls, Not Distance:** Upload your heatmap screenshot. Then answer both:
+> [!IMPORTANT]
+> **Lab Question 3 - Task 4 - Walls, Not Distance**
 >
-> **a.** GW-AP is about 50 feet from survey point **P7**. Create a table that lists every wall a straight line between the GW-AP and P7 crosses, with each one's material type and dB blocking, at the bottom of the table provide a row that totals the dB.
+> a. Upload your heatmap screenshot.
 >
-> **b.** Comparing the 2.4 GHz and 5 GHz heatmaps: which band covers more of the house, and give the two separate reasons from the RF model above that explain it.
+> b. GW-AP is about 50 feet from survey point **P7**. Create a table that lists every wall a straight line between the GW-AP and P7 crosses, with each one's material type and dB blocking, at the bottom of the table provide a row that totals the dB.
 
 ## Task 5 - Watch a Client Join
 
@@ -265,9 +277,10 @@ Coverage is only half of WiFi. The other half is what happens on the air when a 
 
 20. In the capture, find the join sequence: the **Probe Request / Probe Response**, the **Authentication** pair, the **Association Request / Response**, and then four **EAPOL Key** messages. Select those rows (**Ctrl+click** each, or **Ctrl+A** for everything) and **Ctrl+C** to copy them as text.
 
-**Capture now - question 8g.** Paste those copied rows somewhere you can keep them. Once you move on, this exact join is gone.
-
-> **Lab Question 4 - Task 5 - Association:** Paste the copied capture rows covering one complete join, with the header line. Then answer: the four EAPOL Key messages are the WPA2 four-way handshake. What does the AP and what does the client each already have to know *before* those four frames start, and what would the last frame look like if the Laptop had the wrong password?
+> [!IMPORTANT]
+> **Lab Question 4 - Task 5 - Association**
+>
+> Paste the copied capture rows covering one complete join, with the header line.
 
 ## Task 6 - Pick a Drop and Install the Second AP
 
@@ -278,8 +291,6 @@ You now know which part of the house is unusable. Fix it.
 22. Drag a **WiFi AP** out of the Templates palette on the left and drop it on your chosen drop marker. Rename it if you like (right-click -> Rename); this write-up calls it **AP2**.
 
 23. Wire it in: click **AP2's `eth0` port** and drag to the SW1 port for the drop you picked - **D1** = port 3, **D2** = port 4, **D3** = port 5.
-
-**Capture now - question 8c.** Double-click **SW1**, open the **Ports** tab, and screenshot it showing which port AP2 landed on.
 
 24. Double-click **AP2** and open the **SSIDs** tab. A new AP ships with a default SSID. Edit that row so it is **identical to GW-AP's**:
 
@@ -297,7 +308,14 @@ Leave every other column on that row exactly as it came, leave both radios enabl
 
 26. If you picked wrong, that is a result too. Delete AP2, try another drop, and record what happened.
 
-> **Lab Question 5 - Task 6 - Choosing the Drop:** Name the drop you installed AP2 on. Then answer: for **each** of the two drops you did *not* pick, explain specifically why it does not solve the problem - name the distance or the walls involved. Paste the `wifi scan` output from P7 showing both BSSIDs.
+> [!IMPORTANT]
+> **Lab Question 5 - Task 6 - Choosing the Drop**
+>
+> a. Name the drop you installed AP2 on. Paste the `wifi scan` output from P7 showing both BSSIDs.
+>
+> b. Screenshot the **SW1** **Ports** tab showing which port AP2 landed on.
+>
+> c. For **each** of the two drops you did *not* pick, explain specifically why it does not solve the problem, naming the distance or the walls involved.
 
 ## Task 7 - Fix the Channel Plan
 
@@ -313,8 +331,6 @@ You just added a second transmitter to a house that already had one. Both of the
 
     Press **Apply**.
 
-**Capture now - question 8b.** With the channels set, screenshot this **SSIDs** tab showing the SSID, the password, both radios and both channel pickers.
-
 30. Re-measure at **P1**, **P2** and **P5**. The co-channel line should be gone.
 
 | Point | RSSI, both APs on ch 6 | RSSI, AP2 moved off ch 6 | Change |
@@ -323,17 +339,18 @@ You just added a second transmitter to a house that already had one. Both of the
 | P2 | | | |
 | P5 | | | |
 
-> **Lab Question 6 - Task 7 - Co-Channel Interference:** Paste your completed table from step 30 and one `wifi` output that shows the co-channel line. Then answer both:
+> [!IMPORTANT]
+> **Lab Question 6 - Task 7 - Co-Channel Interference**
 >
-> **a.** Adding a second AP on the same channel made some measurements *worse* than having only one AP. Explain the mechanism.
+> a. Paste your completed table from step 30 and one `wifi` output that shows the co-channel line.
 >
-> **b.** 2.4 GHz has channels 1 through 11, but only 1, 6 and 11 are considered non-overlapping. Explain why, and state how many APs you could deploy on 2.4 GHz in one building before you are forced to reuse a channel.
+> b. Screenshot AP2's **SSIDs** tab showing the SSID, the password, both radios and both channel selections.
+>
+> c. Adding a second AP on the same channel made some measurements *worse* than having only one AP. Explain the mechanism.
 
 ## Task 8 - Re-Survey
 
 31. Walk **P1** through **P8** one more time with AP2 installed and on a clean channel. Fill in the after column.
-
-**Capture now - questions 8d and 8e.** At **P7**, save the `wifi` output showing the association through AP2 - that is question 8d. At **P3**, save the `wifi scan` output showing both BSSIDs advertising `Bobcat-Home` - that is question 8e.
 
 | Point | Room | Before: RSSI / bars | After: RSSI / bars | Serving AP now |
 |:---:|---|---|---|---|
@@ -350,8 +367,6 @@ If a point came out **marginal** in Task 3 - sitting right on the -70 dBm edge -
 
 32. Turn the **Heatmap** back on and take a second **Save PNG**.
 
-**Capture now - question 8a.** Keep this second heatmap PNG, with both APs and their coverage in frame.
-
 33. From the Laptop at **P7**, confirm the network actually works end to end:
     ```
     dhclient
@@ -361,32 +376,30 @@ If a point came out **marginal** in Task 3 - sitting right on the -70 dBm edge -
     dig example.com
     ```
 
-**Capture now - question 8f.** Save the `ip a`, `ping -c 4 8.8.8.8` and `dig example.com` output from this step.
-
-> **Lab Question 7 - Task 8 - Before and After:** Paste your completed before/after table and both heatmap screenshots. Then answer: the second AP did **not** get a new subnet, a new DHCP scope or a new default gateway. Explain what the second AP does with a frame that arrives on its radio, and why that means the Laptop keeps working without re-addressing when it roams from one AP to the other.
+> [!IMPORTANT]
+> **Lab Question 7 - Task 8 - Before and After**
+>
+> a. Paste your completed before/after table.
+>
+> b. Screenshot the canvas with the **Heatmap** on, with both APs and their coverage in frame.
+>
+> c. Paste the `wifi` output from the Laptop at **P7** showing the association through AP2 with its RSSI, band and channel.
+>
+> d. Paste the `wifi scan` output from **P3** showing both BSSIDs advertising `Bobcat-Home`.
+>
+> e. Paste the `ip a`, `ping -c 4 8.8.8.8` and `dig example.com` output from the Laptop at **P7**.
+>
+> f. The second AP did **not** get a new subnet, a new DHCP scope or a new default gateway. Explain what the second AP does with a frame that arrives on its radio, and why that means the Laptop keeps working without re-addressing when it roams from one AP to the other.
 
 <a id="part-1-evidence"></a>
 ## Part 1 - As-Built Evidence
 
 Prove it ran. Paste terminal output and capture rows as text, not as a picture of text - your instructor has to be able to read the numbers.
 
-> **Lab Question 8 - Part 1 Evidence:** Upload / paste all of the following. Each one was flagged with a **Capture now** note at the step that produced it, so this question only collects what you already have.
+> [!IMPORTANT]
+> **Lab Question 8 - Part 1 - Project URL**
 >
-> a. **Screenshot** of the canvas with the **Heatmap** on, showing both APs and their coverage
->
-> b. **Screenshot** of AP2's **SSIDs** tab showing the SSID, the password, both radios and both channel selections
->
-> c. **Screenshot** of the SW1 **Ports** tab showing which port AP2 is plugged into
->
-> d. **CLI paste** of `wifi` from the Laptop at **P7**, showing an association through AP2 with its RSSI, band and channel
->
-> e. **CLI paste** of `wifi scan` from **P3** (foyer), showing both BSSIDs advertising `Bobcat-Home`
->
-> f. **CLI paste** of `ip a`, `ping -c 4 8.8.8.8` and `dig example.com` from the Laptop at **P7**
->
-> g. **Captured rows from Sniffer**, copied as text with the header line, showing one complete association including the four EAPOL Key frames
-
-> **Lab Question 9 - Part 1 - Project URL:** In your finished Part 1 project use **&#9776; -> Share -> Generate URL/State**, click **URL**, then **Copy**, and paste the link into the LMS quiz. Paste it on a single line - a URL broken across two lines will not load.
+> In your finished Part 1 project use **&#9776; -> Share -> Generate URL/State**, click **URL**, then **Copy**, and paste the link into the LMS quiz. Paste it on a single line, because a URL broken across two lines will not load.
 
 <a id="part-2"></a>
 
@@ -536,13 +549,15 @@ Do this before you touch the emulator. You are designing two new networks and a 
 
 ### Lab Report Questions (Pre-Lab)
 
-> **Lab Question 10 - Part 2 Pre-Lab - IP Grid:** Into the LMS quiz paste your completed IP grid from step 34, including the RandoNet /23 you generated, both network numbers with masks, both DHCP pool boundaries, and both gateway addresses. Then answer: which of the two networks did you have to allocate first, and what would have gone wrong if you had allocated them in the other order?
+> [!IMPORTANT]
+> **Lab Question 9 - Part 2 Pre-Lab - IP Grid**
+>
+> Bring your completed IP grid from step 34 to the lab session and show it to the instructor, including the RandoNet /23 you generated, both network numbers with masks, both DHCP pool boundaries, and both gateway addresses.
 
-> **Lab Question 11 - Part 2 Pre-Lab - Radio Plan:** Paste your completed AP table from step 36. Then answer both:
+> [!IMPORTANT]
+> **Lab Question 10 - Part 2 Pre-Lab - Radio Plan**
 >
-> **a.** Justify your AP count. Name the specific obstruction on the floor plan that forced you to add each AP after the first one.
->
-> **b.** You have two SSIDs to deploy in the shop, on two different VLANs. Explain why that does **not** require two sets of APs.
+> Bring your completed AP table from step 36 to the lab session and show it to the instructor.
 
 ## Task 9 - Baseline: Prove the Shop Is Dark
 
@@ -573,9 +588,14 @@ Do this before you touch the emulator. You are designing two new networks and a 
 
 40. Turn on the **Heatmap** and take a **Save PNG**. This is your "before" picture and it is part of the deliverable.
 
-**Capture now - question 17a, the first of its two screenshots.** Question 17a wants a "before" and an "after" heatmap side by side; this is the "before". It is the one screenshot in this lab you cannot go back for - the moment you light up the first shop AP it is gone forever.
-
-> **Lab Question 12 - Task 9 - Baseline:** Paste your completed table from step 39 and upload the "before" heatmap. Then answer: **S7** sits only about ten feet inside the shop, just past the personnel door, and the nearest office AP is roughly 45 feet away - the edge of a normal-power cell in clear air. Explain why the reading there is not a marginal 2 bars but nothing at all, and name the single building element most responsible.
+> [!IMPORTANT]
+> **Lab Question 11 - Task 9 - Baseline**
+>
+> a. Paste your completed table from step 39.
+>
+> b. Upload the "before" heatmap. This is the one screenshot in this lab you cannot go back for, because the moment you light up the first shop AP it is gone forever.
+>
+> c. **S7** sits only about ten feet inside the shop, just past the personnel door, and the nearest office AP is roughly 45 feet away, which is the edge of a normal-power cell in clear air. Explain why the reading there is not a marginal 2 bars but nothing at all, and name the single building element most responsible.
 
 ## Task 10 - Build the Two New Networks on R1
 
@@ -601,9 +621,12 @@ Wireless clients still need addresses, gateways and a way out. Build the Layer 3
     show ip route
     ```
 
-**Capture now - questions 17b and 17e.** Screenshot the **Interfaces** tab with `eth1` and all five subinterfaces expanded far enough to show each VLAN tag and address - that is question 17b. Save the `show ip route` output - that is question 17e.
-
-> **Lab Question 13 - Task 10 - Router on a Stick:** Paste the `show ip route` output from R1. Then answer: R1 now has a gateway address on five interior networks. How many **physical** Ethernet ports are carrying all five, and what field in the frame keeps them apart?
+> [!IMPORTANT]
+> **Lab Question 12 - Task 10 - Router on a Stick**
+>
+> a. Paste the `show ip route` output from R1.
+>
+> b. Screenshot R1's **Interfaces** tab with `eth1` and all five subinterfaces expanded far enough to show each VLAN tag and address.
 
 ## Task 11 - Trunk the Shop Switch Ports
 
@@ -618,7 +641,10 @@ Wireless clients still need addresses, gateways and a way out. Build the Layer 3
 
 Press **Apply**.
 
-**Capture now - question 17c.** Screenshot the **Ports** tab showing every port with its Mode, VLAN, Allowed and Native values.
+> [!IMPORTANT]
+> **Lab Question 13 - Task 11 - Trunk the Shop Switch Ports**
+>
+> Screenshot the SW1 **Ports** tab showing every port with its Mode, VLAN, Allowed and Native values.
 
 46. **Why a trunk and not an access port?** Each shop AP is going to carry two VLANs - 30 and 40 - out of one Ethernet cable. An access port can only put one VLAN on the wire. This is the same 802.1Q trunk you built in the Tunnels lab, just with a radio on the far end instead of a router.
 
@@ -649,7 +675,10 @@ Delete or overwrite the default `MyNetwork` row. Press **Apply**.
 
 51. Set each AP's channels and transmit power from your pre-lab plan while you are in this tab.
 
-**Capture now - question 17d.** Screenshot one shop AP's **SSIDs** tab showing both SSIDs with their VLANs, both radios, both channels, and the trunked `eth0` uplink.
+> [!IMPORTANT]
+> **Lab Question 14 - Task 12 - Place and Configure the Shop APs**
+>
+> Screenshot one shop AP's **SSIDs** tab showing both SSIDs with their VLANs, both radios, both channels, and the trunked `eth0` uplink.
 
 ## Task 13 - Verify and Tune the Channel Plan
 
@@ -664,11 +693,10 @@ Delete or overwrite the default `MyNetwork` row. Press **Apply**.
     - **Inside the induction heater's noise radius?** Power will not help at all - the noise floor came up, the signal did not go down. Move an AP closer to that area, on the near side of the heater.
     - **Genuinely just far away in clear air?** *Now* raising transmit power is the right answer.
 
-> **Lab Question 14 - Task 13 - Channel and Power:** Paste one `wifi` output that showed co-channel interference and the same point after you fixed it. Then answer both:
+> [!IMPORTANT]
+> **Lab Question 15 - Task 13 - Channel and Power**
 >
-> **a.** State your final channel assignment for every AP in the building, office APs included, and confirm that no two APs within range of each other share a 2.4 GHz channel.
->
-> **b.** Name one survey point where raising transmit power would **not** have fixed the problem, and explain what you did instead and why.
+> Paste one `wifi` output that showed co-channel interference and the same point after you fixed it. State your final channel assignment for every AP in the building, office APs included, and confirm that no two APs within range of each other share a 2.4 GHz channel.
 
 ## Task 14 - Bring the Shop Endpoints Online
 
@@ -682,8 +710,6 @@ Delete or overwrite the default `MyNetwork` row. Press **Apply**.
     ip route
     ```
     (If a device is holding a stale lease, run `dhclient -r` first, then `dhclient` again.)
-
-**Capture now - question 17f.** Save the `wifi` and `ip a` output from all four shop endpoints.
 
 58. Confirm each one landed in the right network:
 
@@ -701,7 +727,10 @@ Delete or overwrite the default `MyNetwork` row. Press **Apply**.
     ```
     (The toolbar's **Destinations** button lists every Internet host this project can actually reach.)
 
-> **Lab Question 15 - Task 14 - Two Networks, One Radio:** Paste the `ip a` output from all four shop endpoints and your completed table from step 58. Then answer: Tablet-Shop and HMI-01 may well be associated to the *same physical access point*. Explain, frame by frame, how traffic from those two devices ends up in two different IP networks.
+> [!IMPORTANT]
+> **Lab Question 16 - Task 14 - Two Networks, One Radio**
+>
+> Paste the `wifi` and `ip a` output from all four shop endpoints and your completed table from step 58.
 
 ## Task 15 - Prove the Separation
 
@@ -723,13 +752,12 @@ A different SSID is not by itself a different network. Show that these really ar
 
 62. Compare against a control: from **Scanner-Dock** (also VLAN 30), `ping` Tablet-Shop and run `ip neigh`.
 
-**Capture now - question 17g.** Save the `traceroute` from Tablet-Shop to HMI-01 (step 60) and the `ping -c 4 8.8.8.8` from Tablet-Shop (step 59).
-
-> **Lab Question 16 - Task 15 - Broadcast Domains:** Paste the `traceroute` from Tablet-Shop to HMI-01 and the `ip neigh` output from step 60. Then answer both:
+> [!IMPORTANT]
+> **Lab Question 17 - Task 15 - Broadcast Domains**
 >
-> **a.** Tablet-Shop and HMI-01 might be twenty feet apart and associated to the same AP. What does the hop count prove about where their traffic is forwarded?
+> a. Paste the `traceroute` from Tablet-Shop to HMI-01 and the `ip neigh` output from step 60, plus the `ping -c 4 8.8.8.8` from Tablet-Shop in step 59.
 >
-> **b.** Scanner-Dock's ARP table has an entry for Tablet-Shop. Tablet-Shop's ARP table has no entry for HMI-01 even after pinging it. Explain the difference.
+> b. Tablet-Shop and HMI-01 might be twenty feet apart and associated to the same AP. What does the hop count prove about where their traffic is forwarded?
 
 ## Task 16 - Final Survey
 
@@ -747,29 +775,24 @@ A different SSID is not by itself a different network. Show that these really ar
 
 64. Turn the **Heatmap** on and take your "after" **Save PNG**.
 
-**Capture now - questions 17a and 17h.** Question 17a wants two heatmaps side by side: this "after" PNG plus the "before" PNG you saved at step 40. Question 17h is the completed before/after survey table above.
+> [!IMPORTANT]
+> **Lab Question 18 - Task 16 - Final Survey**
+>
+> a. Upload the "after" heatmap.
+>
+> b. Paste your completed before/after survey table.
 
 <a id="part-2-evidence"></a>
 ## Part 2 - As-Built Evidence
 
-> **Lab Question 17 - Part 2 Evidence:** Upload / paste all of the following. Each one was flagged with a **Capture now** note at the step that produced it, so this question only collects what you already have.
+> [!IMPORTANT]
+> **Lab Question 19 - Part 2 - As-Built IP Grid**
 >
-> a. **Screenshots** of the canvas with the **Heatmap** on, **before** (from Task 9) and **after**, side by side
+> a. Finalize the IP grid you drafted in the pre-lab using the values actually running at the end of the lab. Give R1 one row per adapter (`eth0`, `eth1`, `eth1.10`, `eth1.20`, `eth1.30`, `eth1.40`, `eth1.99`), and carry the VLAN ID on every row. Add a row for each of the four shop endpoints with the address it was leased. Paste it into the LMS quiz.
 >
-> b. **Screenshot** of R1's **Interfaces** tab with `eth1` and all five subinterfaces expanded far enough to show each VLAN tag and address
->
-> c. **Screenshot** of the SW1 **Ports** tab showing every port with its Mode, VLAN, Allowed and Native values
->
-> d. **Screenshot** of one shop AP's **SSIDs** tab showing both SSIDs with their VLANs, both radios, both channels, and the trunked eth0 uplink
->
-> e. **CLI paste** of `show ip route` from R1 showing connected routes for all five interior networks plus the WAN
->
-> f. **CLI paste** of `wifi` and `ip a` from all four shop endpoints
->
-> g. **CLI paste** of `traceroute` from Tablet-Shop to HMI-01, and of `ping -c 4 8.8.8.8` from Tablet-Shop
->
-> h. Your completed before/after survey table from Task 16
+> b. Name one value that changed from your pre-lab plan, and why.
 
-> **Lab Question 18 - Part 2 - As-Built IP Grid:** Finalize the IP grid you drafted in the pre-lab using the values actually running at the end of the lab. Give R1 one row per adapter - `eth0`, `eth1`, `eth1.10`, `eth1.20`, `eth1.30`, `eth1.40`, `eth1.99` - and carry the VLAN ID on every row. Add a row for each of the four shop endpoints with the address it was leased. Paste it into the LMS quiz. Then answer: name one value that changed from your pre-lab plan, and why.
-
-> **Lab Question 19 - Part 2 - Project URL:** In your finished Part 2 project use **&#9776; -> Share -> Generate URL/State**, click **URL**, then **Copy**, and paste the link into the LMS quiz. It must open the working configuration carrying your own addressing. Paste it on a single line - a URL broken across two lines will not load.
+> [!IMPORTANT]
+> **Lab Question 20 - Part 2 - Project URL**
+>
+> In your finished Part 2 project use **&#9776; -> Share -> Generate URL/State**, click **URL**, then **Copy**, and paste the link into the LMS quiz. It must open the working configuration carrying your own addressing. Paste it on a single line, because a URL broken across two lines will not load.
