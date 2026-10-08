@@ -67,6 +67,9 @@ These conventions MUST be used for IP address assignment. These conventions will
 - C. DHCP pools between the statically addressed clients and the Default Gateway
 - D. Unless stated otherwise, use the following DNS Name servers: 132.235.9.75, 132.235.200.41
 
+> [!NOTE]
+> **Usable** means every address in the network except the network address (all host bits 0) and the broadcast address (all host bits 1). ENE will not put either one on an interface or at either end of a DHCP pool. Two prefix lengths have neither, and ENE accepts every address in them with a warning: a **/31** holds two usable addresses for a point-to-point link between exactly two devices (RFC 3021), and a **/32** is a single-address host route (RFC 4632) with no neighbors on its link.
+
 **HINT:** Think about the "goto" (/24) subnet sizes. Don't overcomplicate the process.
 
 Variables, such as **X** and **Y**, are provided to the student on Canvas. Blanks on the chart need to be derived from information provided and filled in by the student.
