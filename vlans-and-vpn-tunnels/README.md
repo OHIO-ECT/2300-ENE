@@ -395,19 +395,19 @@ Two organizations means two address plans, so generate **two** networks.
       - HQ LAN: 50 hosts + 20% growth (round up)
       - VPN client pool: 40 teleworkers + 25% growth (round up)
       - Allocate the larger first. Place the two subnets **adjacent** to each other - the single summary NAT rule in Task 6 depends on it.
-    - **Home block** - use a **/28** for the home LAN. 10 hosts, no growth.
+    - **Home block** - use Randonet to create a second private **/28** for the home LAN. 10 hosts, no growth.
     - Course conventions A-D still apply: gateway at the last usable address, other statics from the low end, sizes minimized.
 
 | Name | Network / Mask | First usable | Last usable | Gateway | Notes |
 |---|---|---|---|---|---|
+| HQ-Gateway `eth0` | 24.95.52.2/24 | | | 24.95.52.1 | given - Spectrum |
 | Office block (RandoNet /24) | | | | | parent of the two below |
 | HQ LAN | | | | | HQ-Gateway `eth1` - sized for the whole office, not just the one server |
 | VPN client pool | | | | n/a | handed out by the head-end |
-| Home block (RandoNet /28) | | | | | Home-Router `eth1` |
-| HQ-Server | | | | | static |
-| Laptop (LAN address) | | | | | static |
-| HQ-Gateway `eth0` | 24.95.52.2/24 | | | 24.95.52.1 | given - Spectrum |
 | Home-Router `eth0` | 74.40.232.2/24 | | | 74.40.232.1 | given - Frontier |
+| Home block (RandoNet /28) | | | | | Home-Router `eth1` |
+| Home-Router `eth1`| | | | | static |
+| Alice Laptop | | | | | static |
 
 ### Lab Report Questions (Pre-Lab)
 
@@ -421,9 +421,9 @@ Two organizations means two address plans, so generate **two** networks.
 Apply the plan you just built. Nothing else in Part 2 will work until you do.
 
 #### Home Config
-20. On **Home-Router**, set `eth1` to your home-LAN gateway address and mask, and add a NAT rule whose source network is your home block, out `eth0`.
-21. On the **Laptop**, set its static address, mask and gateway from your grid.
-22. On **Home-Router**, add a **single** NAT rule whose source network is the summary CIDR covering the Home LAN, out `eth0`.
+20. On **Home-Router**, set `eth1` to your home-LAN gateway address and mask.
+21. On **Home-Router**, add a **single** NAT rule whose source network is the summary CIDR covering the Home LAN, out `eth0`.
+22. On the **Laptop**, set its static address, mask, and gateway from your grid.
 
 #### HQ Config
 22. On **HQ-Gateway**, set `eth1` to your HQ LAN gateway address and mask.
