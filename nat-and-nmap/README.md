@@ -226,6 +226,8 @@ The answers to these questions go into a quiz that's in the Learning Management 
     ip dns 132.235.9.75
     ```
 
+    **Note:** on either host the Linux commands work too, in two steps: ``ip addr add <address>/<mask> dev e0`` sets the address, then ``ip route add default via <gateway>`` sets the default gateway. Either way, ``ip route`` shows the gateway on the ``0.0.0.0`` line flagged ``UG``.
+
 17. Confirm the new devices work. ``PC3`` and ``Server1`` should both `ping 8.8.8.8 -c 4` successfully. From ``gHost``, `ping 132.235.205.<X> -c 4` should reach R1's WAN interface.
 
 # Task 5 - NAT Forwarding

@@ -147,6 +147,8 @@ The answers to these questions go into a quiz that's in the Learning Management 
     ip dns 132.235.9.75
     ```
 
+    **Note:** the Linux commands work too, in two steps: ``ip addr add <Server1 address>/<IT-Servers mask> dev e0`` sets the address, then ``ip route add default via <IT-Servers gateway>`` sets the default gateway. Either way, ``ip route`` shows the gateway on the ``0.0.0.0`` line flagged ``UG``.
+
 9. **Test from IT-Admins.** Double-click PC1, get a lease, and confirm both commands succeed.
 
     ```

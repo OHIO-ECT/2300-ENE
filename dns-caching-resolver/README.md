@@ -177,6 +177,8 @@ The answers to these questions go into a quiz that's in the Learning Management 
     ip <DNS1 address>/<Front Office mask> <Front Office gateway>
     ```
 
+    **Note:** the Linux commands work too, in two steps: ``ip addr add <DNS1 address>/<Front Office mask> dev e0`` sets the address, then ``ip route add default via <Front Office gateway>`` sets the default gateway. Either way, ``ip route`` shows the gateway on the ``0.0.0.0`` line flagged ``UG``.
+
 11. Configure the resolver itself. Right-click **DNS1 → Edit DNS records**. In the **Forwarders** section set the two upstream servers, which is what makes this a *forwarding* cache rather than an authoritative-only server:
 
     ```

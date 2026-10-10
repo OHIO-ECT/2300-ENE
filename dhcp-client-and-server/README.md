@@ -268,6 +268,8 @@ The answers to these questions go into a quiz that's in the Learning Management 
     ping 8.8.8.8 -c 4
     ```
 
+    **Note:** the Linux commands work too, in two steps: ``ip addr add <reserved address>/<mask> dev e0`` sets the address, then ``ip route add default via <LAN1 gateway>`` sets the default gateway. Either way, ``ip route`` shows the gateway on the ``0.0.0.0`` line flagged ``UG``.
+
 23. Return to PC1 and re-run ``dhclient`` to confirm it still receives an address, and that the address falls inside the narrowed pool.
 
 ## Lab Report Question(s)

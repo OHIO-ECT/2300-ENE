@@ -234,6 +234,8 @@ The answers to these questions go into a quiz that's in the Learning Management 
  ip dns 132.235.9.75
  ```
 
+ **Note:** the Linux commands work too, here and on PC2 below, in two steps: ``ip addr add 10.40.R.Q/S dev e0`` sets the address, then ``ip route add default via <gateway IP>`` sets the default gateway. Either way, ``ip route`` shows the gateway on the ``0.0.0.0`` line flagged ``UG``.
+
 14. Confirm that PC1 is carrying the planned address and can ping its gateway IP and the outside world ("known good" IP).<br>
 
  **Note:** 10.40.A.B is the LAN1 gateway address configured on R1 ``eth1`` in step 12.
