@@ -37,7 +37,7 @@ ENE names interfaces ``eth0`` to ``eth3`` and they cannot be renamed, so the rol
 ## Pre-Lab - ENE Starting Point
 Start from the project below. Unlike the other labs, this starter is **not** empty: the IT-Admins network arrives fully working, exactly as a real management network would already exist before you touched the box.
 
-1. Open the starter: **[ENE Starting Point - ITS-2300-LAB-Firewalls](https://www.its.ohio.edu/ene/#N4IgbiBcBMA0IDsCGBbAplEJ4BskCNMAxASwCc0B3JHHAZ2xEroDlUNIQBJAFQGUAtNADMABlECAMgEEAQgNIVqtBvAAuDTtFHQAbANEAOA7p7jIAFkORRAVgB0ARmiOAWozUB7AA6ecngHMATyhQCBh4AGMkBDAkTWAAXyjPAFcENTQyBJBInBI0DKhheDossCyoOBAyNMyyKEd4ADNyKhocKtLKEjVIgAtGqP9UgBMukAAvTwQOJpA6BBRG5JBRtDASSLRNAG1QEnHOdbAAfWEAdgtmyOFHWw8g7w5ckfH4AA8oC11ReBDIL94P1PHQ1Mh0JgAMJvRyMSIzVoBUKJZIHI5rDanfC2Ub4fCiZrQR7PTCtJQdRhfSxAkAA6C2P4gEFgiEvIgAdThKQQSNCIBIGSyzSQ2xyaDU-VEKPgEv6cMgoHWdEiZBI3jUJBmmF4AmkoxQgtUCzUSE1kX56swjlE9lttoZFkYKHiAGtMAyHJ77N7paskAbBQBVbxQNRkVJoVZy4mK6OS4Qo1bINT8woEHBoI7hyPwCOZvbozApgQBw0IY35tAsVIofCVSA2+B1fBpBCjLhCsgi7aYOXS0ppMjbFgSyieMjuzg2u2z0QAemgTvUZBidDwmu1nBddAAjpHV+sQIkALqrUb9SLePjlBugdP4TPZiNoeC+PyFgU9l5y7kgB9PmGL6lKk+CzKm072nOi7LpiIqpDgagAOJmu0AIgDOUGOowowVjeZAVA007CNAPrCA4ACc9gXA88C4XQ+GEbGGEkWRXriPYFh-pm8RoAAIqkq6bggN4WpAwi-EyoyeC6gpsJCnCMO+OB8KaZAQRhUG2jaA4gMpACi7bWlpPriMeZ4tG0yidIq-7II+WZAbmNQITsUD7AKGLNJQpaBhWpYICEeauTWdYNk2dkZo5kA5q+X6ij+kp-qKwmYB0niUDhbSRKlnCCkptReAiNkgDEQULEOI5jhOU6lYFOE7Goo5qOOk5pfVb4ThpZUNSqaoalqCA6jwep+XQAAE0i0Blk20OZqJop5mAnKc0DQGgSDCM0hjvCAahPC8eQFEUnzfLSAIWBcTIsuC7CYAAClCf4IryJDIrZLpiSAtjQJAtgWDYoh-bokA0TA0jwn4E6YN4gneJmx6LYcy1YltFhWNtFwki8ZQEZUp0wOI-zFIY12grdCkgIxWTPYib38p9mA-X9APmFxkB8bYlh8ZD-hEXpcMI6isBFscWL-bY0SjBchDqAdmBHYUqYExc2jE+JpPAuTbIPVCxI8nyH2ikzv3-YDkD6UDFHSDYEMpHzMOCxgqInrggqup+yOcJIyX8icWxoFwGIrZc1y3PcSldX2frwIQtn+9sQco2cOJ4gSRKR+pfaSn6SMYpI+ulX7GwB0nYsp7i+KEoXvhZ5wv7HrHxebInwdYmtG1bTtmcaWguci0t3uJvASDN6XbcV2n1c99n-TEqscdKiXrfJ+czTo4YmMz-X-eiyAkiwaP8fL4HE-YpX6c11H9cJo3ICL5iLen6vEtSzL2--rnrtTDMbmQLs39MgfA0O5b+AY4gIG2M+SMqIgA)**
+1. Open the starter: **[ENE Starting Point - ITS-2300-LAB-Firewalls](https://www.its.ohio.edu/ene/#N4IgbiBcBMA0IDsCGBbAplEJ4BskCNMAxASwCc0B3JHHAZ2xEroDlUNIQBJAFQGUAtNADMABlECAMgEEAQgNIVqtBvAAuDTtFHQAbANEAOA7p7jIAFkORRAVgB0ARmiOAWozUB7AA6ecngHMATyhQCBh4AGMkBDAkTWAAXyjPAFcENTQyBJBInBI0DKhheDossCyoOBAyNMyyKEd4ADNyKhocKtLKEjVIgAtGqP9UgBMukAAvTwQOJpA6BBRG5JBRtDASSLRNAG1QEnHOdbAAfWEAdgtmyOFHWw8g7w5ckfH4AA8oC11ReBDIL94P1PHQ1Mh0JgAMJvRyMSIzVoBUKJZIHI5rDanfC2Ub4fCiZrQR7PTCtJQdRhfSxAkAA6C2P4gEFgiEvIgAdThKQQSNCIBIGSyzSQ2xyaDU-VEKPgEv6cMgoHWdEiZBI3jUJBmmF4AmkoxQgtUCzUSE1kX56swjlE9lttoZFkYKHiAGtMAyHJ77N7paskAbBQBVbxQNRkVJoVZy4mK6OS4Qo1bINT8woEHBoI7hyPwCOZvbozApgQBw0IY35tAsVIofCVSA2+B1fBpBCjLhCsgi7aYOXS0ppMjbFgSyieMjuzg2u2z0QAemgTvUZBidDwmu1nBddAAjpHV+sQIkALqrUb9SLePjlBugdP4TPZiNoeC+PyFgU9l5y7kgB9PmGL6lKk+CzKm072nOi7LpiIqpDgagAOJmu0AIgDOUGOowowVjeZAVA007CNAPrCA4jgkfYFyJvAuF0PhhGxhhVEiBRVEXAAnIwmbxGgAAiqSrpuCA3hakDCL8TKjJ4LqCmwkKcIw744HwppkBBGFQbaNoDiAKkAKLtta2k+uIx5ni0bTKJ0ir-sgj5ZkBuY1AhOxQPsAoYs0lCloGFalggIR5m5NZ1g2Tb2RmTmQDmr5fqKP6Sn+ooiZgHSeJQOFtJEaWcIKym1F4CK2SAMTBQsQ4jmOE5TmVQU4Tsaijmo46TulDVvhOmnlY1KpqhqWoIDqPB6v5dAAATSLQmVTbQFmomiXmYCcpzQNAaBIMIzSGO8IBqE8Lx5AURSfN8tIAhYFxMiy4LsJgAAKUJ-givIkMidkuuJIC2NAkC2BYNiiP9uiQBctgwNI8J+BOmDeEJ3iZseS2HCtWLbRYVg7RcJIvGUBGVGdMDiP8xSGDdoJ3YpICMVkL2Iu9-JfZgv3-YD5gWI4kD8RDFj8dD-hEfpCNI6isBFscWIA7Y0SjBchDqIdmDHYUqZExc2ikxJ5PApTbKPVCxI8nyn2iizf0A0DkAGcDnHSDYUMpILcMixgqInrggqup+qOcJIKX8icWxoFwGKrZc1y3PcyndX2frwIQdlB9sodo2cOJ4gSRIxxpfaSn6KMYpIRtlYHGzB6nkvp7i+KEiXvi55wv7HgnZebCnYdYutm3bbtOeaWgBfi8tfu0aXSflx3afYjXWf17HTeSsSqyJ0qk8h53ZwY1jhg411jf-kPEsgJIsFIG3FebzPmd1-3ef9ImK8X1PVenNLsvy3fTcFx7UwzO5kBdi-0yB8DQHlf4BjiAgbYz5IyoiAA)**
 2. A **Submission link detected** dialog appears. Choose **Open in a new project**.
 3. Confirm the **Project pulldown** reads ``ITS-2300-LAB-Firewalls`` and the **Advanced** badge is red.
 
@@ -59,7 +59,7 @@ These conventions **MUST** be used for IP address assignment. They are in effect
 - **A.** Default Gateway (Router) will use the **last usable address** in the IP Network.
 - **B.** All other static-assigned IPs (including other routers that are not the default gateway) **start at the beginning of the range**.
 - **C.** DHCP pools go **between** the statically addressed clients and the Default Gateway.
-- **D.** Unless stated otherwise, use the following DNS Name servers: **132.235.9.75**, **132.235.200.41**.
+- **D.** Unless stated otherwise, use the following DNS Name servers: **132.235.132.73**, **132.235.132.79**.
 
 > [!NOTE]
 > **Usable** means every address in the network except the network address (all host bits 0) and the broadcast address (all host bits 1). ENE will not put either one on an interface or at either end of a DHCP pool. Two prefix lengths have neither, and ENE accepts every address in them with a warning: a **/31** holds two usable addresses for a point-to-point link between exactly two devices (RFC 3021), and a **/32** is a single-address host route (RFC 4632) with no neighbors on its link.
@@ -131,7 +131,7 @@ The answers to these questions go into a quiz that's in the Learning Management 
 
 > **Lab Question 2 - Task 2 - Routes Report Question:** Open the **Diagnostics** console at the bottom of the FW1 modal and run `show ip route`. Paste the command and every line of output into the LMS quiz. Then answer: what is the firewall's default route (destination network and next hop), and which interface does it use?
 
-6. **Configure DHCP.** Open **Services → DHCPv4 server**. The IT-Admins pool is already there; keep its addresses. Click **+ Add DHCP pool** twice, once for ``eth2`` (IT-Servers) and once for ``eth3`` (Guest-WiFi), and fill in each pool's subnet, default gateway, DNS servers (``132.235.9.75`` and ``132.235.200.41``), pool start, and pool end from your IP grid. Click **Apply**.
+6. **Configure DHCP.** Open **Services → DHCPv4 server**. The IT-Admins pool is already there; keep its addresses. Click **+ Add DHCP pool** twice, once for ``eth2`` (IT-Servers) and once for ``eth3`` (Guest-WiFi), and fill in each pool's subnet, default gateway, DNS servers (``132.235.132.73`` and ``132.235.132.79``), pool start, and pool end from your IP grid. Click **Apply**.
 
 7. **Configure NAT.** Open the **NAT** tab. The ``10.0.0.0/24`` network is already listed. Click **+ Add internal network** twice and add the IT-Servers and Guest-WiFi networks in CIDR form. Click **Apply**. Only networks in this list are translated.
 
@@ -144,7 +144,7 @@ The answers to these questions go into a quiz that's in the Learning Management 
 
     ```
     ip <Server1 address>/<IT-Servers mask> <IT-Servers gateway>
-    ip dns 132.235.9.75
+    ip dns 132.235.132.73
     ```
 
     **Note:** the Linux commands work too, in two steps: ``ip addr add <Server1 address>/<IT-Servers mask> dev e0`` sets the address, then ``ip route add default via <IT-Servers gateway>`` sets the default gateway. Either way, ``ip route`` shows the gateway on the ``0.0.0.0`` line flagged ``UG``.

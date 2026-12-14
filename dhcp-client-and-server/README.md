@@ -65,7 +65,7 @@ These conventions MUST be used for IP address assignment. These conventions will
 - A. Default Gateway (Router) will use the last usable address in the IP Network
 - B. All other static assigned IPs (including other routers that are not the default gateway) start at the beginning of the range
 - C. DHCP pools between the statically addressed clients and the Default Gateway
-- D. Unless stated otherwise, use the following DNS Name servers: 132.235.9.75, 132.235.200.41
+- D. Unless stated otherwise, use the following DNS Name servers: 132.235.132.73, 132.235.132.79
 
 > [!NOTE]
 > **Usable** means every address in the network except the network address (all host bits 0) and the broadcast address (all host bits 1). ENE will not put either one on an interface or at either end of a DHCP pool. Two prefix lengths have neither, and ENE accepts every address in them with a warning: a **/31** holds two usable addresses for a point-to-point link between exactly two devices (RFC 3021), and a **/32** is a single-address host route (RFC 4632) with no neighbors on its link.
@@ -143,8 +143,8 @@ The answers to these questions go into a quiz that's in the Learning Management 
 |R1 → Services → DHCPv4 server | Enable DHCP server | checked
 |pool on eth1 | Subnet (CIDR) |
 |pool on eth1 | Default gateway offered |
-|pool on eth1 | DNS server offered | 132.235.9.75
-|pool on eth1 | Secondary DNS (optional) | 132.235.200.41
+|pool on eth1 | DNS server offered | 132.235.132.73
+|pool on eth1 | Secondary DNS (optional) | 132.235.132.79
 |pool on eth1 | Lease duration (seconds) | 120
 |pool on eth1 | Pool start IP |
 |pool on eth1 | Pool end IP |
@@ -264,7 +264,7 @@ The answers to these questions go into a quiz that's in the Learning Management 
     ```
     dhclient -r
     ip <reserved address>/<mask> <LAN1 gateway>
-    ip dns 132.235.9.75
+    ip dns 132.235.132.73
     ping 8.8.8.8 -c 4
     ```
 

@@ -54,7 +54,7 @@ These conventions MUST be used for IP address assignment. These conventions will
 - A. Default Gateway (Router) will use the last usable address in the IP Network
 - B. All other static assigned IPs (including other routers that are not the default gateway) start at the beginning of the range
 - C. DHCP pools between the statically addressed clients and the Default Gateway
-- D. Unless stated otherwise, use the following DNS Name servers: 132.235.9.75, 132.235.200.41
+- D. Unless stated otherwise, use the following DNS Name servers: 132.235.132.73, 132.235.132.79
 
 > [!NOTE]
 > **Usable** means every address in the network except the network address (all host bits 0) and the broadcast address (all host bits 1). ENE will not put either one on an interface or at either end of a DHCP pool. Two prefix lengths have neither, and ENE accepts every address in them with a warning: a **/31** holds two usable addresses for a point-to-point link between exactly two devices (RFC 3021), and a **/32** is a single-address host route (RFC 4632) with no neighbors on its link.
@@ -122,7 +122,7 @@ The answers to these questions go into a quiz that's in the Learning Management 
 
 ## Build a Configuration Plan
 
-3. Using previous plans **as templates**, create a **new** configuration plan using information from the IP Grid and Network Diagram that configures the cloud, the R1 NICs, the default route, NAT, and both DHCP pools. At this stage both pools hand out **132.235.9.75** and **132.235.200.41** as their DNS servers. Task 3 changes that.
+3. Using previous plans **as templates**, create a **new** configuration plan using information from the IP Grid and Network Diagram that configures the cloud, the R1 NICs, the default route, NAT, and both DHCP pools. At this stage both pools hand out **132.235.132.73** and **132.235.132.79** as their DNS servers. Task 3 changes that.
 
 ### Lab Report Questions (Pre-Lab)
 The answers to these questions go into a quiz that's in the Learning Management System (LMS) for this course.
@@ -182,8 +182,8 @@ The answers to these questions go into a quiz that's in the Learning Management 
 11. Configure the resolver itself. Right-click **DNS1 → Edit DNS records**. In the **Forwarders** section set the two upstream servers, which is what makes this a *forwarding* cache rather than an authoritative-only server:
 
     ```
-    Primary:   132.235.9.75
-    Secondary: 132.235.200.41
+    Primary:   132.235.132.73
+    Secondary: 132.235.132.79
     ```
 
     Click **Apply**.
@@ -197,9 +197,9 @@ The answers to these questions go into a quiz that's in the Learning Management 
 ## Lab Report Question(s)
 The answers to these questions go into a quiz that's in the Learning Management System (LMS) for this course.
 
-> **Lab Question 6 - Task 3 - Caching DNS Server Report Question:** Into the LMS quiz paste the command and every line of output for both queries in step 12. The `SERVER:` line of each answer must show your DNS1 address, not 132.235.9.75 or 132.235.200.41. Describe the path the query took across the canvas, and explain what DNS1 had to do before it could answer.
+> **Lab Question 6 - Task 3 - Caching DNS Server Report Question:** Into the LMS quiz paste the command and every line of output for both queries in step 12. The `SERVER:` line of each answer must show your DNS1 address, not 132.235.132.73 or 132.235.132.79. Describe the path the query took across the canvas, and explain what DNS1 had to do before it could answer.
 
-13. Update both DHCP pools to hand out the new caching DNS server. Open **R1 → Services → DHCPv4 server**, and in each pool replace the **DNS server offered** value of 132.235.9.75 with the DNS1 address, clearing the **Secondary DNS** field. Click **Apply**.
+13. Update both DHCP pools to hand out the new caching DNS server. Open **R1 → Services → DHCPv4 server**, and in each pool replace the **DNS server offered** value of 132.235.132.73 with the DNS1 address, clearing the **Secondary DNS** field. Click **Apply**.
 
 14. Make the clients pick up the change. On PC1, PC2, PC3, and PC4 run:
 
@@ -212,7 +212,7 @@ The answers to these questions go into a quiz that's in the Learning Management 
 ## Lab Report Question(s)
 The answers to these questions go into a quiz that's in the Learning Management System (LMS) for this course.
 
-> **Lab Question 7 - Task 3 - DHCP Supplied DNS Server Report Question:** Into the LMS quiz paste the `cat /etc/resolv.conf` output from step 14 for one Front Office client and one Guest Wi-Fi client. Each must list your DNS1 address as the only nameserver, with 132.235.9.75 and 132.235.200.41 no longer present. Both clients now report the *same* resolver even though they sit on different networks. Explain how a Guest Wi-Fi client reaches a resolver that lives on Front Office.
+> **Lab Question 7 - Task 3 - DHCP Supplied DNS Server Report Question:** Into the LMS quiz paste the `cat /etc/resolv.conf` output from step 14 for one Front Office client and one Guest Wi-Fi client. Each must list your DNS1 address as the only nameserver, with 132.235.132.73 and 132.235.132.79 no longer present. Both clients now report the *same* resolver even though they sit on different networks. Explain how a Guest Wi-Fi client reaches a resolver that lives on Front Office.
 
 # Task 4 - Name Resolution from the Clients
 
@@ -225,13 +225,13 @@ The answers to these questions go into a quiz that's in the Learning Management 
 ## Lab Report Question(s)
 The answers to these questions go into a quiz that's in the Learning Management System (LMS) for this course.
 
-> **Lab Question 8 - Task 4 - Front Office Name Resolution Report Question:** Into the LMS quiz paste the command and every line of output for the nslookup in step 15. The server line must show the DNS1 address rather than 132.235.9.75 or 132.235.200.41. Which address answered the query, and which address came back for google.com?
+> **Lab Question 8 - Task 4 - Front Office Name Resolution Report Question:** Into the LMS quiz paste the command and every line of output for the nslookup in step 15. The server line must show the DNS1 address rather than 132.235.132.73 or 132.235.132.79. Which address answered the query, and which address came back for google.com?
 
 16. On **PC4** (Guest Wi-Fi), confirm the same thing with `dig`, then override the resolver by hand and watch the difference.
 
     ```
     dig google.com
-    ip dns 132.235.9.75
+    ip dns 132.235.132.73
     dig google.com
     ip dns <DNS1 address>
     ```

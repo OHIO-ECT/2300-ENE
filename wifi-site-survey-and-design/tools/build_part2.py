@@ -35,7 +35,7 @@ GUEST_NET, GUEST_GW = "172.20.20.0/24", "172.20.20.254"
 MGMT_NET, MGMT_GW = "172.20.99.0/24", "172.20.99.254"
 MASK = "255.255.255.0"
 WAN_IP, WAN_GW = "74.40.232.18", "74.40.232.1"
-DNS1, DNS2 = "132.235.9.75", "132.235.200.41"
+DNS1, DNS2 = "132.235.132.73", "132.235.132.79"
 
 # A reference shop design used only to prove the starter is solvable. The
 # students derive their own; nothing here ships in the student write-up.

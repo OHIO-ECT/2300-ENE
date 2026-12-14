@@ -103,7 +103,7 @@ know which object is which otherwise.
 8. The cloud models the Internet, and by default it does not hand out addresses. Turn its DHCP server on so
 Router-1 can lease a public address the way a real edge router does. Double-click **Cloud1** to open the Cloud
 modal. On the **ISP** tab, confirm the ISP is set to *Ohio University* (network `132.235.160.0/24`, gateway
-`132.235.160.254`, DNS `132.235.9.75` and `132.235.200.41`). Switch to the **Services** tab and check **Enable
+`132.235.160.254`, DNS `132.235.132.73` and `132.235.132.79`). Switch to the **Services** tab and check **Enable
 DHCPv4 server**, then click **Apply**.
 <br>
 
@@ -192,8 +192,8 @@ modal, on the **Interfaces** tab, expand `eth1` and set:
     |--|--|
     | Subnet (CIDR) | `172.16.85.0/24` |
     | Default gateway offered | `172.16.85.254` |
-    | DNS server offered | `132.235.9.75` |
-    | Secondary DNS (optional) | `132.235.200.41` |
+    | DNS server offered | `132.235.132.73` |
+    | Secondary DNS (optional) | `132.235.132.79` |
     | Lease duration (seconds) | `86400` |
     | Domain name (optional) | `ene.lab` |
     | Pool start IP | `172.16.85.1` |

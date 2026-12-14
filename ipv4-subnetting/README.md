@@ -54,7 +54,7 @@ These conventions MUST be used for IP address assignment. These conventions will
 - A. Default Gateway (Router) will use the last usable address in the IP Network.
 - B. All other static assigned IPs (including other routers that are not the default gateway) start at the beginning of the range.
 - C. DHCP pools between the statically addressed clients and the Default Gateway.
-- D. Unless stated otherwise, use the following DNS Name servers: 132.235.9.75, 132.235.200.41<br><br>
+- D. Unless stated otherwise, use the following DNS Name servers: 132.235.132.73, 132.235.132.79<br><br>
 
 > [!NOTE]
 > **Usable** means every address in the network except the network address (all host bits 0) and the broadcast address (all host bits 1). ENE will not put either one on an interface or at either end of a DHCP pool. Two prefix lengths have neither, and ENE accepts every address in them with a warning: a **/31** holds two usable addresses for a point-to-point link between exactly two devices (RFC 3021), and a **/32** is a single-address host route (RFC 4632) with no neighbors on its link.
@@ -151,7 +151,7 @@ At this point, students should have completed the following items for the Pre-La
  ```
  ISP:                            Ohio University
  Gateway IP / CIDR (cloud's e0): 132.235.205.Y/25
- DNS servers (comma list):       132.235.9.75, 132.235.200.41
+ DNS servers (comma list):       132.235.132.73, 132.235.132.79
  ```
 
  Click **Apply**. The cloud's network number is derived from the gateway address that was just typed, which is exactly how a real interface behaves.
@@ -231,7 +231,7 @@ The answers to these questions go into a quiz that's in the Learning Management 
  ```
  hostname PC1
  ip 10.40.R.Q/S <gateway IP>
- ip dns 132.235.9.75
+ ip dns 132.235.132.73
  ```
 
  **Note:** the Linux commands work too, here and on PC2 below, in two steps: ``ip addr add 10.40.R.Q/S dev e0`` sets the address, then ``ip route add default via <gateway IP>`` sets the default gateway. Either way, ``ip route`` shows the gateway on the ``0.0.0.0`` line flagged ``UG``.
@@ -264,7 +264,7 @@ The answers to these questions go into a quiz that's in the Learning Management 
  ```
  hostname <PICK A HOSTNAME>
  ip 10.40.A.B/S 10.40.A.G
- ip dns 132.235.9.75
+ ip dns 132.235.132.73
  ```
 
 17. Confirm ping to its gateway IP and the outside world ("known good").
